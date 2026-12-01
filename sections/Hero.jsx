@@ -7,12 +7,18 @@ import { ArrowUpRight } from "lucide-react";
 const MARQUEE_ITEMS = [
   "NEXT.JS",
   "REACT",
+  "NODE.JS",
+  "EXPRESS.JS",
   "MONGODB",
+  "POSTGRESQL",
+  "FIREBASE",
+  "DOCKER",
+  "SWAGGER",
   "TAILWIND CSS",
   "FRAMER MOTION",
   "FIGMA UI/UX",
-  "NODE.JS",
   "REST APIS",
+  "GIT & GITHUB",
 ];
 
 const PREVIEW_CARDS = [
