@@ -1,84 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #f4f3ef;
+  --color-background: #F6F6F4;
   --color-foreground: #111111;
-  --color-accent: #c7ff32;
+  --color-accent: #E62429;
+  --font-sans: var(--font-sans), var(--font-inter), sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-bebas: var(--font-bebas), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
 }
 
-:root {
-  --paper: #f4f3ef;
-  --paper-2: #ebe9e2;
-  --ink: #111111;
-  --muted: #696963;
-  --line: rgba(17,17,17,.14);
-  --lime: #c7ff32;
-  --blue: #3155ff;
-  --white: #fff;
+@layer base {
+  :root {
+    --background: #F6F6F4;
+    --foreground: #111111;
+    --accent: #E62429;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: #F6F6F4;
+  }
+
+  body {
+    margin: 0;
+    background: #F6F6F4;
+    color: #111111;
+    overflow-x: hidden;
+    font-family: var(--font-sans), var(--font-inter), sans-serif;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #111111;
+    color: #F6F6F4;
+  }
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--paper); }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+.editorial-grid {
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
-a, button { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--lime); color: var(--ink); }
 
-.neo-site { min-height: 100vh; background: var(--paper); }
-.neo-nav {
-  position: sticky; top: 0; z-index: 50;
-  border-bottom: 1px solid var(--line);
-  background: rgba(244,243,239,.88);
-  backdrop-filter: blur(18px);
-}
-.neo-container { width: min(1440px, calc(100% - 40px)); margin: 0 auto; }
-.neo-kicker { font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.neo-section { padding: 120px 0; }
-.neo-display { font-size: clamp(4.5rem, 11vw, 11rem); line-height: .78; letter-spacing: -.085em; font-weight: 900; }
-.neo-title { font-size: clamp(3rem, 7vw, 7rem); line-height: .82; letter-spacing: -.075em; font-weight: 900; }
-.neo-outline { -webkit-text-stroke: 1px var(--ink); color: transparent; }
-.neo-lime { color: var(--lime); }
-.neo-card {
-  border: 1px solid var(--line);
-  background: #fff;
-  box-shadow: 0 20px 70px rgba(17,17,17,.06);
-}
-.neo-dark { background: var(--ink); color: white; }
-.neo-grid {
-  background-image: linear-gradient(rgba(17,17,17,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17,17,17,.07) 1px, transparent 1px);
-  background-size: 42px 42px;
-}
-.neo-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  border: 1px solid var(--ink); border-radius: 999px; padding: 13px 20px;
-  font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
-  transition: .25s ease;
-}
-.neo-button:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--ink); }
-.neo-button-primary { background: var(--lime); }
-.neo-button-dark { background: var(--ink); color: white; }
-.neo-pill {
-  border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px;
-  font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-}
-.neo-image { filter: saturate(.8) contrast(1.05); }
-.neo-footer {
-  display: flex; justify-content: space-between; gap: 20px; padding: 22px 20px;
-  border-top: 1px solid var(--line); font-size: 9px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-}
-@media (max-width: 767px) {
-  .neo-container { width: min(100% - 28px, 1440px); }
-  .neo-section { padding: 82px 0; }
-  .neo-footer { flex-direction: column; }
-}
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F6F4;
+}
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 999px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #111111 #F6F6F4;
 }

@@ -2,70 +2,27 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const windows = Array.from({ length: 48 }, (_, i) => ({
-  left: `${((i * 17) % 100)}%`,
-  bottom: `${8 + ((i * 29) % 48)}%`,
-  delay: (i % 11) * 0.37,
-  opacity: 0.08 + (i % 5) * 0.025,
-}));
-
-const rain = Array.from({ length: 22 }, (_, i) => ({
-  left: `${(i * 31) % 100}%`,
-  delay: (i % 9) * 0.32,
-  duration: 2.2 + (i % 5) * 0.3,
-}));
-
 export default function WebThreads() {
   const { scrollYProgress } = useScroll();
-  const cityY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const webY = useTransform(scrollYProgress, [0, 1], [0, -210]);
-  const webScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const atmosphere = useTransform(scrollYProgress, [0, 0.45, 1], [0.9, 0.68, 0.8]);
+  const gridY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030305]" aria-hidden="true">
-      <motion.div style={{ opacity: atmosphere }} className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(230,36,41,.15),transparent_25%),radial-gradient(circle_at_18%_55%,rgba(39,68,110,.12),transparent_30%),radial-gradient(circle_at_82%_48%,rgba(230,36,41,.07),transparent_28%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#020204_0%,#05070c_46%,#020203_100%)] opacity-80" />
-      </motion.div>
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      {/* Subtle architectural grid */}
+      <motion.div
+        style={{ y: gridY }}
+        className="absolute inset-0 editorial-grid opacity-80"
+      />
 
-      <motion.div animate={{ y: [0, -12, 0], scale: [1, 1.02, 1] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[10%] top-[11%] h-28 w-28 rounded-full bg-white/[0.035] shadow-[0_0_100px_rgba(255,255,255,.06)] md:h-44 md:w-44" />
+      {/* Scroll-linked top editorial progress hairline */}
+      <motion.div
+        style={{ scaleX: lineScale }}
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-[#111111] z-40"
+      />
 
-      <div className="absolute inset-0 hidden md:block">
-        {Array.from({ length: 28 }, (_, i) => (
-          <motion.i key={i} className="absolute h-[2px] w-[2px] rounded-full bg-white" style={{ left: `${(i * 43) % 100}%`, top: `${(i * 67) % 58}%` }} animate={{ opacity: [0.04, 0.3, 0.05] }} transition={{ duration: 4 + (i % 5), delay: (i % 8) * 0.45, repeat: Infinity }} />
-        ))}
-      </div>
-
-      <motion.div style={{ y: cityY }} className="absolute inset-x-0 bottom-[-5%] h-[54%] opacity-90">
-        <div className="absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,.25)_35%,#010102_100%)]" />
-        {Array.from({ length: 30 }, (_, i) => {
-          const width = 3 + (i % 5) * 1.4;
-          const height = 12 + ((i * 17) % 46);
-          return <div key={i} className="absolute bottom-0 rounded-t-[2px] border-x border-white/[0.025] bg-[#07080b]" style={{ left: `${i * 3.45}%`, width: `${width}%`, height: `${height}%` }} />;
-        })}
-      </motion.div>
-
-      <motion.div style={{ y: cityY }} className="absolute inset-x-[-8%] bottom-[-13%] h-[38%] opacity-70">
-        {windows.map((window, i) => <motion.span key={i} className="absolute h-[2px] w-[5px] rounded-full bg-white" style={{ left: window.left, bottom: window.bottom, opacity: window.opacity }} animate={{ opacity: [window.opacity, window.opacity * 2.4, window.opacity] }} transition={{ duration: 3 + (i % 4), delay: window.delay, repeat: Infinity }} />)}
-      </motion.div>
-
-      <motion.div style={{ y: webY, scale: webScale }} className="absolute left-[-26vw] top-[-23vw] h-[100vw] w-[100vw] max-h-[1250px] max-w-[1250px] opacity-75">
-        <svg viewBox="0 0 1000 1000" className="h-full w-full overflow-visible">
-          <defs><radialGradient id="webCore"><stop offset="0" stopColor="#fff" stopOpacity=".7" /><stop offset=".2" stopColor="#E62429" stopOpacity=".28" /><stop offset="1" stopColor="#E62429" stopOpacity="0" /></radialGradient></defs>
-          <circle cx="500" cy="500" r="34" fill="url(#webCore)" />
-          {Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2; return <line key={i} x1="500" y1="500" x2={500 + Math.cos(a) * 760} y2={500 + Math.sin(a) * 760} stroke="#fff" strokeOpacity=".07" strokeWidth="1" />; })}
-          {[75, 130, 200, 285, 390, 515, 655].map((r, i) => <circle key={r} cx="500" cy="500" r={r} fill="none" stroke={i % 2 ? "#E62429" : "#fff"} strokeOpacity={i % 2 ? ".1" : ".05"} strokeWidth="1" />)}
-        </svg>
-      </motion.div>
-
-      <div className="absolute inset-0 hidden md:block opacity-20">
-        {rain.map((drop, i) => <motion.span key={i} className="absolute top-[-12%] h-16 w-px rotate-[14deg] bg-gradient-to-b from-transparent via-white/20 to-transparent" style={{ left: drop.left }} animate={{ y: ["0vh", "125vh"] }} transition={{ duration: drop.duration, delay: drop.delay, repeat: Infinity, ease: "linear" }} />)}
-      </div>
-
-      <motion.div animate={{ y: ["-12vh", "112vh"], opacity: [0, 0.45, 0] }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }} className="absolute left-0 h-24 w-full bg-gradient-to-b from-transparent via-[#E62429]/[0.035] to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_22%,rgba(0,0,0,.35)_62%,#010102_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.3),transparent_24%,transparent_75%,rgba(0,0,0,.72))]" />
+      {/* Soft studio vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(246,246,244,0.85)_100%)]" />
     </div>
   );
 }
