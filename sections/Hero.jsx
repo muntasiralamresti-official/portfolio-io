@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const MARQUEE_ITEMS = [
@@ -43,7 +42,6 @@ export default function Hero() {
         <a href="#projects" className="hover:text-white transition-colors">Projects</a>
         <a href="#experience" className="hover:text-white transition-colors">Experience</a>
         <a href="#contact" className="hover:text-white transition-colors">Contact</a>
-        <Link href="/admin" className="text-[#EC4899] hover:text-white transition-colors">Admin</Link>
       </nav>
 
       {/* Hero Headline + Overlapping Portrait */}
