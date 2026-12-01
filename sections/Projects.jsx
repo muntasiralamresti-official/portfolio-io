@@ -5,95 +5,101 @@ import { FaGithub } from "react-icons/fa";
 
 export default function Projects({ projects = [] }) {
   return (
-    <section id="projects" className="relative z-10 px-6 py-20 md:px-14 md:py-28">
-      <div className="mx-auto max-w-[1380px]">
-        <motion.div
+    <section
+      id="projects"
+      className="relative z-20 -mt-10 bg-[#050507] text-white rounded-t-[36px] md:rounded-t-[56px] px-4 pt-20 pb-28 md:px-12 md:pt-28"
+    >
+      <div className="mx-auto max-w-[1320px]">
+        <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center font-black uppercase tracking-[-0.04em] text-[clamp(3.2rem,9vw,7rem)] leading-none mb-16 outline-text"
         >
-          <div className="mb-12 flex items-end justify-between border-b border-black/15 pb-5">
-            <div>
-              <div className="mb-2 text-[10px] uppercase tracking-[0.3em] text-[#E62429] font-semibold">
-                03 // Selected Works
-              </div>
-              <h2 className="font-serif text-4xl md:text-6xl tracking-tight text-[#111111]">
-                Featured <span className="italic text-zinc-500">Projects</span>
-              </h2>
-            </div>
-            <span className="hidden md:block text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-              {projects.length} Works
-            </span>
-          </div>
+          PROJECTS
+        </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((proj, i) => (
-              <article
+        {/* Sticky Stacked Cards */}
+        <div className="space-y-12 md:space-y-16">
+          {projects.map((proj, i) => {
+            const num = String(i + 1).padStart(2, "0");
+            const techList = Array.isArray(proj.tech)
+              ? proj.tech
+              : (proj.tech || "").split(",").filter(Boolean);
+
+            return (
+              <div
                 key={proj._id || i}
-                className="group flex flex-col rounded-2xl border border-black/10 bg-white overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:border-black/30 hover:-translate-y-1 transition-all duration-300"
+                style={{ top: `${72 + i * 16}px` }}
+                className="sticky rounded-[28px] md:rounded-[34px] border border-white/15 bg-[#0B0B10] p-6 md:p-8 shadow-[0_-20px_60px_rgba(0,0,0,0.65)]"
               >
-                {proj.image && (
-                  <div className="relative h-52 w-full overflow-hidden border-b border-black/10 bg-zinc-100">
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                )}
-
-                <div className="p-7 flex-1 flex flex-col">
-                  <h3 className="font-serif text-2xl text-[#111111] mb-2 group-hover:text-[#E62429] transition-colors">
-                    {proj.title}
-                  </h3>
-                  <p className="text-zinc-600 text-sm leading-relaxed mb-5 flex-1">
-                    {proj.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {(Array.isArray(proj.tech) ? proj.tech : (proj.tech || "").split(","))
-                      .filter(Boolean)
-                      .map((t, j) => (
-                        <span
-                          key={j}
-                          className="text-[10px] uppercase tracking-[0.14em] text-zinc-700 bg-[#F6F6F4] px-2.5 py-1 rounded-full border border-black/10"
-                        >
-                          {t.trim()}
-                        </span>
-                      ))}
+                {/* Card Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                  <div className="flex items-start sm:items-center gap-4">
+                    <span className="font-black text-3xl md:text-4xl text-white/90 tabular-nums">
+                      {num}
+                    </span>
+                    <div>
+                      <h3 className="text-lg md:text-2xl font-extrabold uppercase tracking-tight text-white">
+                        {proj.title}
+                      </h3>
+                      <div className="flex flex-wrap gap-1.5 mt-1.5">
+                        {techList.map((t, j) => (
+                          <span
+                            key={j}
+                            className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10"
+                          >
+                            {t.trim()}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-black/10 text-xs font-semibold uppercase tracking-[0.14em]">
-                    {proj.live ? (
-                      <a
-                        href={proj.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#111111] hover:text-[#E62429] transition-colors"
-                      >
-                        Live Preview <ArrowUpRight size={14} />
-                      </a>
-                    ) : (
-                      <span className="text-zinc-400">Design Case</span>
-                    )}
-
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {proj.github && (
                       <a
                         href={proj.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-zinc-500 hover:text-[#111111] transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200 hover:bg-white hover:text-black transition-colors"
                       >
-                        <FaGithub size={14} /> Code
+                        <FaGithub size={13} /> Code
+                      </a>
+                    )}
+                    {proj.live && (
+                      <a
+                        href={proj.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#8B5CF6] hover:border-[#8B5CF6] transition-colors"
+                      >
+                        Live Project <ArrowUpRight size={13} />
                       </a>
                     )}
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        </motion.div>
+
+                {/* Card Body: Image + Description */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                  {proj.image && (
+                    <div className="lg:col-span-8 relative aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 bg-black">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className={proj.image ? "lg:col-span-4" : "lg:col-span-12"}>
+                    <p className="text-sm leading-relaxed text-zinc-400">{proj.desc}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

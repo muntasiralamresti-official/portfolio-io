@@ -2,164 +2,141 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
+
+const MARQUEE_ITEMS = [
+  "NEXT.JS",
+  "REACT",
+  "MONGODB",
+  "TAILWIND CSS",
+  "FRAMER MOTION",
+  "FIGMA UI/UX",
+  "NODE.JS",
+  "REST APIS",
+];
+
+const PREVIEW_CARDS = [
+  { img: "/shopora.png", title: "Shopora" },
+  { img: "/perpl-x.png", title: "Purpl-x" },
+  { img: "/Innovate.png", title: "Innovate" },
+  { img: "/fashion-brand.png", title: "Fashion Brand" },
+  { img: "/Elan-Estates.png", title: "Elan Estates" },
+];
 
 export default function Hero() {
   const { scrollYProgress } = useScroll();
-  const imageY = useTransform(scrollYProgress, [0, 0.35], [0, -70]);
-  const textY = useTransform(scrollYProgress, [0, 0.3], [0, -40]);
+  const portraitY = useTransform(scrollYProgress, [0, 0.3], [0, -55]);
+  const titleY = useTransform(scrollYProgress, [0, 0.3], [0, 30]);
 
   return (
-    <section
-      id="overview"
-      className="relative min-h-[100svh] flex flex-col justify-between px-6 py-8 md:px-14 md:py-10 overflow-hidden"
-    >
-      {/* Top 3-Column Editorial Header */}
-      <header className="relative z-20 mx-auto w-full max-w-[1380px]">
-        <div className="grid grid-cols-3 items-center text-[11px] md:text-xs font-medium uppercase tracking-[0.22em] text-[#111111]/80">
-          <span className="text-left">Strategy</span>
-          <span className="text-center">Creativity</span>
-          <span className="text-right">Identity</span>
-        </div>
+    <section id="overview" className="relative bg-[#050507] text-white pt-6 pb-16 overflow-hidden">
+      {/* Top Centered Navigation */}
+      <nav className="relative z-30 mx-auto max-w-5xl px-6 flex flex-wrap items-center justify-center gap-6 md:gap-12 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+        <a href="#about" className="hover:text-white transition-colors">About</a>
+        <a href="#skills" className="hover:text-white transition-colors">Skills</a>
+        <a href="#projects" className="hover:text-white transition-colors">Projects</a>
+        <a href="#experience" className="hover:text-white transition-colors">Experience</a>
+        <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+        <Link href="/admin" className="text-[#EC4899] hover:text-white transition-colors">Admin</Link>
+      </nav>
 
-        {/* Subtle Secondary Anchor Bar */}
-        <nav className="mt-4 flex flex-wrap items-center justify-center md:justify-end gap-5 text-[11px] uppercase tracking-[0.18em] text-zinc-500 border-t border-black/10 pt-3">
-          <a href="#projects" className="hover:text-[#111111] transition-colors">Projects</a>
-          <a href="#experience" className="hover:text-[#111111] transition-colors">Experience</a>
-          <a href="#certificates" className="hover:text-[#111111] transition-colors">Certificates</a>
-          <a href="#contact" className="hover:text-[#111111] transition-colors">Contact</a>
-          <Link href="/admin" className="text-[#E62429] hover:underline font-semibold">Admin</Link>
-        </nav>
-      </header>
+      {/* Hero Headline + Overlapping Portrait */}
+      <div className="relative mx-auto max-w-[1380px] px-4 md:px-10 pt-10 md:pt-14">
+        <motion.h1
+          style={{ y: titleY }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center font-black uppercase leading-[0.88] tracking-[-0.04em] text-[clamp(3.3rem,11.5vw,10.5rem)] text-white select-none"
+        >
+          HI, I&apos;M MUNTASIR
+        </motion.h1>
 
-      {/* Main Editorial Poster Centerpiece */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1380px] pt-10 pb-8 md:pt-12 md:pb-6">
-        {/* Architectural Framing Bracket behind the Portrait */}
-        <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 w-[78%] max-w-[540px] h-[340px] md:h-[430px] border-t border-l border-r border-black/20 hidden sm:block" />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-4">
-          {/* Left Column — Pill Handle + Bold Sans Statement */}
+        {/* Centerpiece Grid overlapping bottom of Headline */}
+        <div className="relative -mt-4 md:-mt-14 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+          {/* Left Bio */}
           <motion.div
-            style={{ y: textY }}
-            initial={{ opacity: 0, x: -24 }}
+            initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 order-2 lg:order-1 flex flex-col items-start"
+            transition={{ duration: 0.75, delay: 0.15 }}
+            className="md:col-span-4 order-2 md:order-1 text-center md:text-left"
           >
-            <a
-              href="https://github.com/muntasiralamresti-official"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/80 backdrop-blur-sm px-3.5 py-1.5 text-xs font-medium text-[#111111] shadow-xs hover:border-black transition-colors mb-5"
-            >
-              <img
-                src="/muntasir.png"
-                alt="Muntasir"
-                className="w-5 h-5 rounded-full object-cover grayscale"
-              />
-              <span>@muntasiralamresti</span>
-            </a>
-
-            <h1 className="text-[clamp(2.2rem,3.8vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#111111]">
-              If your product
-              <br />
-              doesn&apos;t tell
-              <br />a story,
-            </h1>
-
-            <p className="mt-5 text-sm leading-relaxed text-zinc-600 max-w-xs">
-              Muntasir Alam Resti — Full-Stack &amp; UI Engineer crafting fast interfaces, deliberate motion, and human-centered products.
+            <p className="text-xs md:text-sm font-semibold uppercase leading-relaxed tracking-[0.06em] text-zinc-300 max-w-[270px] mx-auto md:mx-0">
+              A Full-Stack &amp; UI Developer passionate about crafting bold &amp; memorable digital experiences.
             </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:bg-[#E62429] hover:-translate-y-0.5"
-              >
-                Enter the work
-                <ArrowDownRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-
-              <a
-                href="https://github.com/muntasiralamresti-official"
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] transition-all hover:border-black"
-              >
-                <FaGithub size={14} />
-                GitHub
-                <ArrowUpRight size={13} className="opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-            </div>
           </motion.div>
 
-          {/* Center Column — Portrait Subject */}
+          {/* Center Portrait */}
           <motion.div
-            style={{ y: imageY }}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            style={{ y: portraitY }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 order-1 lg:order-2 flex justify-center relative"
+            className="md:col-span-4 order-1 md:order-2 flex justify-center relative"
           >
-            <div className="relative w-full max-w-[360px] md:max-w-[400px] aspect-[3/4] overflow-hidden rounded-t-[180px] rounded-b-2xl border border-black/15 bg-white shadow-[0_30px_80px_rgba(0,0,0,0.08)]">
+            <div className="pointer-events-none absolute inset-0 m-auto h-64 w-64 rounded-full bg-[#8B5CF6]/25 blur-[90px]" />
+            <div className="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-[36px] overflow-hidden border border-white/15 bg-[#0D0D12] shadow-[0_30px_90px_rgba(139,92,246,0.22)]">
               <img
                 src="/muntasir.png"
                 alt="Muntasir Alam Resti"
-                className="h-full w-full object-cover object-top grayscale-[0.15] contrast-[1.04] transition duration-700 hover:scale-[1.03] hover:grayscale-0"
+                className="h-full w-full object-cover object-top"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-white/90">
-                <span>Dhaka · BD</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
-                  Available
-                </span>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/70 via-transparent to-transparent" />
             </div>
           </motion.div>
 
-          {/* Right Column — High-Contrast Editorial Serif */}
+          {/* Right Gradient CTA Pill */}
           <motion.div
-            style={{ y: textY }}
-            initial={{ opacity: 0, x: 24 }}
+            initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 order-3 flex flex-col items-start lg:items-start lg:pl-8"
+            transition={{ duration: 0.75, delay: 0.2 }}
+            className="md:col-span-4 order-3 flex justify-center md:justify-end"
           >
-            <h2 className="font-serif text-[clamp(3rem,5.4vw,4.8rem)] font-normal leading-[0.95] tracking-[-0.02em] text-[#111111]">
-              who
-              <br />
-              will
-              <br />
-              <span className="italic">listen?</span>
-            </h2>
-
-            <div className="mt-6 pt-5 border-t border-black/15 w-full max-w-xs">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                Current Focus
-              </p>
-              <p className="mt-1.5 text-sm font-medium text-[#111111]">
-                Build · Break · Refine — Next.js, Motion &amp; MongoDB Architecture.
-              </p>
-            </div>
+            <a
+              href="#contact"
+              className="group relative inline-flex items-center gap-2.5 rounded-full pill-gradient px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_35px_rgba(236,72,153,0.45)] hover:scale-105 transition-transform"
+            >
+              Contact Me
+              <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom Editorial Footer Strip */}
-      <div className="relative z-20 mx-auto w-full max-w-[1380px] flex items-center justify-between pt-4 border-t border-black/10 text-[10px] uppercase tracking-[0.24em] text-zinc-500">
-        <span>Interactive · Motion · Digital Craft</span>
+      {/* Marquee Tech Strip */}
+      <div className="mt-16 border-y border-white/10 py-4 overflow-hidden bg-[#08080C]">
+        <div className="animate-marquee flex items-center gap-12 px-6">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span
+              key={idx}
+              className="text-sm md:text-base font-bold uppercase tracking-[0.22em] text-zinc-400 flex items-center gap-4"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
 
-        <div className="flex items-center gap-2.5 text-[#111111] font-bold tracking-[0.14em]">
-          <span className="flex h-6 w-6 items-center justify-center bg-[#111111] text-white text-[11px] font-serif italic rounded-xs">
-            M
-          </span>
-          <span className="leading-tight text-[9px]">
-            MUNTASIR
-            <br />
-            DESIGNS
-          </span>
+      {/* Horizontal Showcase Strip */}
+      <div className="mx-auto max-w-[1380px] px-4 md:px-10 mt-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          {PREVIEW_CARDS.map((card, i) => (
+            <a
+              key={i}
+              href="#projects"
+              className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#0D0D12]"
+            >
+              <img
+                src={card.img}
+                alt={card.title}
+                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-white">{card.title}</span>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

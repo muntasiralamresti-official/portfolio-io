@@ -3,53 +3,61 @@ import { motion } from "framer-motion";
 
 export default function Skills({ skills = [] }) {
   return (
-    <section id="skills" className="relative z-10 px-6 py-20 md:px-14 md:py-28">
-      <div className="mx-auto max-w-[1380px]">
-        <motion.div
+    <section
+      id="skills"
+      className="relative z-10 bg-[#F4F4F2] text-[#111111] rounded-t-[36px] md:rounded-t-[56px] px-6 pt-20 pb-28 md:px-14 md:pt-28 md:pb-36"
+    >
+      <div className="mx-auto max-w-[1320px]">
+        <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center font-black uppercase tracking-[-0.04em] text-[clamp(3.2rem,9vw,7rem)] leading-none text-[#111111] mb-16"
         >
-          <div className="mb-12 flex items-end justify-between border-b border-black/15 pb-5">
-            <div>
-              <div className="mb-2 text-[10px] uppercase tracking-[0.3em] text-[#E62429] font-semibold">
-                02 // Capabilities
-              </div>
-              <h2 className="font-serif text-4xl md:text-6xl tracking-tight text-[#111111]">
-                Core <span className="italic text-zinc-500">Skills</span>
-              </h2>
-            </div>
-          </div>
+          SKILLS
+        </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-            {skills.map((skill, i) => (
-              <div
+        <div className="divide-y divide-black/15 border-t border-b border-black/15">
+          {skills.map((skill, i) => {
+            const num = String(i + 1).padStart(2, "0");
+            return (
+              <motion.div
                 key={skill._id || i}
-                className="group rounded-2xl border border-black/10 bg-white p-6 shadow-[0_6px_24px_rgba(0,0,0,0.025)]"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="group py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-8"
               >
-                <div className="flex justify-between items-baseline mb-3">
-                  <h3 className="text-lg font-bold tracking-tight text-[#111111] group-hover:text-[#E62429] transition-colors">
+                <div className="md:col-span-2 font-black text-4xl md:text-5xl tracking-tight text-zinc-400 group-hover:text-[#111111] transition-colors">
+                  {num}
+                </div>
+
+                <div className="md:col-span-5">
+                  <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight text-[#111111]">
                     {skill.title}
                   </h3>
-                  <span className="font-serif italic text-xl text-zinc-500">
+                </div>
+
+                <div className="md:col-span-5 flex items-center gap-4">
+                  <div className="h-2.5 flex-1 bg-black/10 rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.percentage}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, ease: "easeOut" }}
+                      className="h-full rounded-full pill-gradient"
+                    />
+                  </div>
+                  <span className="text-sm font-black tabular-nums text-[#111111] w-11 text-right">
                     {skill.percentage}%
                   </span>
                 </div>
-
-                <div className="h-1.5 w-full bg-zinc-200 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.percentage}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.1, ease: "easeOut" }}
-                    className="h-full bg-[#111111] group-hover:bg-[#E62429] transition-colors rounded-full"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

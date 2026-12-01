@@ -2,86 +2,79 @@
 
 import { motion } from "framer-motion";
 
-const items = [
-  {
-    code: "01",
-    title: "Building",
-    text: "Next-generation web applications with Next.js, Framer Motion and interaction-first thinking.",
-    signal: "ACTIVE",
-  },
-  {
-    code: "02",
-    title: "Learning",
-    text: "Going deeper into WebGL, Three.js and scalable full-stack architecture without losing the human layer.",
-    signal: "EVOLVING",
-  },
-  {
-    code: "03",
-    title: "Open To",
-    text: "Full-time roles, freelance projects and collaborations where design and engineering push each other.",
-    signal: "AVAILABLE",
-  },
-];
-
 export default function Currently() {
   return (
-    <section className="relative px-6 py-20 md:px-14 md:py-28">
-      <div className="mx-auto max-w-[1380px]">
-        <motion.div
+    <section id="about" className="relative bg-[#050507] text-white px-6 py-24 md:py-36 overflow-hidden">
+      {/* Decorative Floating Gradient Orbs (matching the 3D accents in the video) */}
+      <motion.div
+        animate={{ y: [0, -18, 0], rotate: [0, 8, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-[4%] top-[28%] h-24 w-24 md:h-36 md:w-36 rounded-full bg-gradient-to-br from-zinc-400/30 to-zinc-800/10 blur-[2px] border border-white/10"
+      />
+      <motion.div
+        animate={{ y: [0, 20, 0], rotate: [0, -10, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute right-[5%] top-[22%] h-24 w-24 md:h-32 md:w-32 rounded-3xl bg-gradient-to-br from-[#8B5CF6]/40 to-[#6366F1]/10 border border-[#8B5CF6]/30 rotate-12"
+      />
+      <motion.div
+        animate={{ y: [0, -14, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-[8%] bottom-[16%] h-16 w-16 md:h-24 md:w-24 rounded-full bg-gradient-to-tr from-[#EC4899]/50 to-[#F43F5E]/20 blur-[1px]"
+      />
+      <motion.div
+        animate={{ y: [0, 16, 0] }}
+        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute right-[8%] bottom-[18%] h-20 w-20 md:h-28 md:w-28 rounded-full bg-gradient-to-tr from-[#A855F7]/40 to-[#EC4899]/20 border border-white/10"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="font-black uppercase tracking-[-0.03em] text-[clamp(3.2rem,9vw,7rem)] leading-none mb-8"
+        >
+          <span className="outline-text block sm:inline">ABOUT </span>
+          <span className="text-white">ME</span>
+        </motion.h2>
+
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 flex items-end justify-between border-b border-black/15 pb-5"
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mx-auto max-w-2xl text-sm md:text-lg font-semibold leading-relaxed text-zinc-300"
         >
-          <div>
-            <div className="mb-2 text-[10px] uppercase tracking-[0.3em] text-[#E62429] font-semibold">
-              01 // Status
-            </div>
-            <h2 className="font-serif text-4xl md:text-6xl tracking-tight text-[#111111]">
-              Right <span className="italic text-zinc-500">Now</span>
-            </h2>
-          </div>
-          <div className="hidden items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-zinc-500 md:flex">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E62429]" />
-            Signal Active
-          </div>
+          With hands-on experience in modern web engineering and UI/UX design, I specialize in
+          Next.js, interactive motion, and full-stack MongoDB architecture. I love collaborating
+          with teams and founders that want to stand out and build products that feel alive.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="mt-4 text-sm md:text-base font-bold text-white"
+        >
+          Let&apos;s create something amazing together!
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.25 }}
+          className="mt-8"
+        >
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center rounded-full pill-gradient px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:scale-105 transition-transform"
+          >
+            Contact Me
+          </a>
         </motion.div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {items.map((item, index) => (
-            <motion.article
-              key={item.code}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              whileHover={{ y: -4 }}
-              className="group relative rounded-2xl border border-black/10 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:border-black/30 transition-all duration-300"
-            >
-              <div className="flex min-h-[220px] flex-col justify-between">
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-                  <span>{item.code} / Focus</span>
-                  <span className="flex items-center gap-1.5 text-zinc-600 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
-                    {item.signal}
-                  </span>
-                </div>
-
-                <div className="my-6">
-                  <h3 className="font-serif text-3xl text-[#111111] group-hover:text-[#E62429] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-600">{item.text}</p>
-                </div>
-
-                <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-                  <span className="h-px w-8 bg-black/20 transition-all duration-300 group-hover:w-14 group-hover:bg-[#E62429]" />
-                  In Progress
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -69,19 +69,16 @@ export default async function Home() {
   const { projects, skills, experiences, certificates } = await getPortfolioData();
 
   return (
-    <main className="relative min-h-screen bg-[#F6F6F4] text-[#111111] overflow-hidden">
+    <main className="relative min-h-screen bg-[#050507] text-white overflow-x-clip">
       <ClientWrapper>
         <WebThreads />
-
-        <div className="relative z-10 flex flex-col gap-8 md:gap-12 pb-16">
-          <Hero />
-          <Currently />
-          <Skills skills={skills} />
-          <Projects projects={projects} />
-          <Experience experiences={experiences} />
-          <Certificates certificates={certificates} />
-          <Contact />
-        </div>
+        <Hero />
+        <Currently />
+        <Skills skills={skills} />
+        <Projects projects={projects} />
+        <Experience experiences={experiences} />
+        <Certificates certificates={certificates} />
+        <Contact />
       </ClientWrapper>
     </main>
   );

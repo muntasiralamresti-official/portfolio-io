@@ -1,31 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #F6F6F4;
-  --color-foreground: #111111;
-  --color-accent: #E62429;
+  --color-background: #050507;
+  --color-foreground: #ffffff;
+  --color-accent: #8B5CF6;
   --font-sans: var(--font-sans), var(--font-inter), sans-serif;
-  --font-serif: var(--font-serif), Georgia, serif;
   --font-bebas: var(--font-bebas), sans-serif;
   --font-inter: var(--font-inter), sans-serif;
 }
 
 @layer base {
   :root {
-    --background: #F6F6F4;
-    --foreground: #111111;
-    --accent: #E62429;
+    --background: #050507;
+    --foreground: #ffffff;
   }
 
   html {
     scroll-behavior: smooth;
-    background: #F6F6F4;
+    background: #050507;
   }
 
   body {
     margin: 0;
-    background: #F6F6F4;
-    color: #111111;
+    background: #050507;
+    color: #ffffff;
     overflow-x: hidden;
     font-family: var(--font-sans), var(--font-inter), sans-serif;
   }
@@ -35,21 +33,37 @@
   }
 
   ::selection {
-    background: #111111;
-    color: #F6F6F4;
+    background: #8B5CF6;
+    color: #ffffff;
   }
 }
 
-.editorial-grid {
-  background-image:
-    linear-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
-  background-size: 96px 96px;
+.outline-text {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+  color: transparent;
+}
+
+.pill-gradient {
+  background: linear-gradient(90deg, #8B5CF6 0%, #EC4899 55%, #F97316 100%);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
   * {
     animation-duration: 0.01ms !important;
@@ -61,13 +75,13 @@
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F6F6F4;
+  background: #050507;
 }
 ::-webkit-scrollbar-thumb {
-  background: #111111;
+  background: linear-gradient(#8B5CF6, #EC4899);
   border-radius: 999px;
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #111111 #F6F6F4;
+  scrollbar-color: #8B5CF6 #050507;
 }

@@ -1,63 +1,57 @@
 "use client";
 import { motion } from "framer-motion";
+import { Briefcase } from "lucide-react";
 
 export default function Experience({ experiences = [] }) {
   return (
-    <section id="experience" className="relative z-10 px-6 py-20 md:px-14 md:py-28">
-      <div className="mx-auto max-w-[1380px]">
+    <section id="experience" className="relative z-20 bg-[#050507] text-white px-4 py-20 md:px-12 md:py-24">
+      <div className="mx-auto max-w-[1320px]">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          className="text-center mb-14"
         >
-          <div className="mb-12 flex items-end justify-between border-b border-black/15 pb-5">
-            <div>
-              <div className="mb-2 text-[10px] uppercase tracking-[0.3em] text-[#E62429] font-semibold">
-                04 // Career &amp; Journey
-              </div>
-              <h2 className="font-serif text-4xl md:text-6xl tracking-tight text-[#111111]">
-                Work &amp; <span className="italic text-zinc-500">Experience</span>
-              </h2>
-            </div>
-          </div>
+          <h2 className="font-black uppercase tracking-[-0.03em] text-[clamp(2.5rem,7vw,5.2rem)] leading-none text-white">
+            WORK &amp; <span className="outline-text">EXPERIENCE</span>
+          </h2>
+        </motion.div>
 
-          <div className="space-y-6">
-            {experiences.map((exp, i) => (
-              <div
-                key={exp._id || i}
-                className="group rounded-2xl border border-black/10 bg-white p-7 md:p-9 shadow-[0_6px_24px_rgba(0,0,0,0.025)] hover:border-black/30 transition-all"
-              >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
-                  <div>
-                    <h3 className="font-serif text-2xl md:text-3xl text-[#111111] group-hover:text-[#E62429] transition-colors">
-                      {exp.title}
-                    </h3>
-                    <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mt-1">
-                      {exp.org}
-                      {exp.location ? ` · ${exp.location}` : ""}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    {exp.current && (
-                      <span className="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-[#E62429]/10 text-[#E62429] font-semibold border border-[#E62429]/30">
-                        Current
-                      </span>
-                    )}
-                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500 bg-[#F6F6F4] px-3 py-1 rounded-full border border-black/10">
-                      {exp.date}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {experiences.map((exp, i) => (
+            <motion.div
+              key={exp._id || i}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.06 }}
+              className="rounded-2xl border border-white/15 bg-[#0B0B10] p-6 md:p-7 flex flex-col justify-between hover:border-[#8B5CF6]/60 transition-colors"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A78BFA] bg-[#8B5CF6]/15 px-3 py-1 rounded-full border border-[#8B5CF6]/30">
+                    <Briefcase size={12} />
+                    {exp.date}
+                  </span>
+                  {exp.current && (
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                      Current
                     </span>
-                  </div>
+                  )}
                 </div>
 
-                <p className="text-zinc-600 text-sm leading-relaxed max-w-3xl">
-                  {exp.desc}
+                <h3 className="text-xl font-extrabold uppercase tracking-tight text-white mb-1">
+                  {exp.title}
+                </h3>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400 mb-4">
+                  {exp.org}
+                  {exp.location ? ` · ${exp.location}` : ""}
                 </p>
+                <p className="text-sm leading-relaxed text-zinc-400">{exp.desc}</p>
               </div>
-            ))}
-          </div>
-        </motion.div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

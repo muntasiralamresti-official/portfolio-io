@@ -1,4 +1,4 @@
-import { Inter, Bebas_Neue, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Bebas_Neue, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -13,13 +13,6 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-});
-
 const bebasNeue = Bebas_Neue({
   weight: "400",
   subsets: ["latin"],
@@ -27,17 +20,17 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata = {
-  title: "Muntasir Alam Resti — Engineering, Creativity & Identity",
-  description: "Editorial portfolio of Muntasir Alam Resti — Frontend & Full-Stack Developer, UI/UX Designer.",
+  title: "Muntasir Alam Resti — Creative Developer & Designer",
+  description: "Interactive portfolio of Muntasir Alam Resti — Frontend & Full-Stack Developer.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${playfair.variable} ${bebasNeue.variable}`}
+      className={`${inter.variable} ${plusJakarta.variable} ${bebasNeue.variable}`}
     >
-      <body className="antialiased bg-[#F6F6F4] text-[#111111]">
+      <body className="antialiased bg-[#050507] text-white">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
