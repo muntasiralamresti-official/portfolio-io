@@ -7,7 +7,7 @@ export default function Projects({ projects = [] }) {
   return (
     <section
       id="projects"
-      className="relative z-20 -mt-10 bg-[#050507] text-white rounded-t-[36px] md:rounded-t-[56px] px-4 pt-20 pb-28 md:px-12 md:pt-28"
+      className="relative z-20 bg-[#050507] text-white px-4 pt-12 pb-28 md:px-12 md:pt-16"
     >
       <div className="mx-auto max-w-[1320px]">
         <motion.h2

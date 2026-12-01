@@ -4,6 +4,7 @@ import Hero from "@/sections/Hero";
 import Currently from "@/sections/Currently";
 import Skills from "@/sections/Skills";
 import Projects from "@/sections/Projects";
+import AgencySpotlight from "@/sections/AgencySpotlight";
 import Experience from "@/sections/Experience";
 import Certificates from "@/sections/Certificates";
 import Contact from "@/sections/Contact";
@@ -75,6 +76,7 @@ export default async function Home() {
         <Hero />
         <Currently />
         <Skills skills={skills} />
+        <AgencySpotlight projectCount={projects.length} />
         <Projects projects={projects} />
         <Experience experiences={experiences} />
         <Certificates certificates={certificates} />
