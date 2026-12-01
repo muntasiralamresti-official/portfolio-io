@@ -46,9 +46,10 @@ export default function Currently() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mx-auto max-w-2xl text-sm md:text-lg font-semibold leading-relaxed text-zinc-300"
         >
-          With hands-on experience in modern web engineering and UI/UX design, I specialize in
-          Next.js, interactive motion, and full-stack MongoDB architecture. I love collaborating
-          with teams and founders that want to stand out and build products that feel alive.
+          I&apos;m Muntasir Alam Resti — a Frontend &amp; Full-Stack Developer and UI/UX Designer
+          from Dhaka, currently building web applications under CLICK2IT BD. I focus on clean
+          code, fast interfaces, and user-first design across React, Next.js, and modern backend
+          stacks.
         </motion.p>
 
         <motion.p
@@ -58,7 +59,7 @@ export default function Currently() {
           transition={{ delay: 0.2 }}
           className="mt-4 text-sm md:text-base font-bold text-white"
         >
-          Let&apos;s create something amazing together!
+          Open to impactful projects &amp; collaborations.
         </motion.p>
 
         <motion.div
