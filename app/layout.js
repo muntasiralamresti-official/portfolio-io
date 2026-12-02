@@ -22,6 +22,9 @@ const bebasNeue = Bebas_Neue({
 export const metadata = {
   title: "Muntasir Alam Resti — Creative Developer & Designer",
   description: "Interactive portfolio of Muntasir Alam Resti — Frontend & Full-Stack Developer.",
+  verification: {
+    google: "KvGvJ6umQvrJCrNRpT6aATJMFxkioy50bEOR6SgDlgg",
+  },
 };
 
 export default function RootLayout({ children }) {
