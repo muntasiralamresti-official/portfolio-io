@@ -8,9 +8,7 @@ export default function ClientWrapper({ children }) {
   return (
     <>
       {!introComplete && <IntroAnimation onComplete={() => setIntroComplete(true)} />}
-      <div className={`transition-opacity duration-1000 ${introComplete ? 'opacity-100' : 'opacity-0'}`}>
-        {children}
-      </div>
+      <div>{children}</div>
     </>
   );
 }

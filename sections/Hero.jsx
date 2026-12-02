@@ -83,6 +83,8 @@ export default function Hero() {
               <img
                 src="/muntasir.png"
                 alt="Muntasir Alam Resti"
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/70 via-transparent to-transparent" />
@@ -134,6 +136,8 @@ export default function Hero() {
               <img
                 src={card.img}
                 alt={card.title}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">

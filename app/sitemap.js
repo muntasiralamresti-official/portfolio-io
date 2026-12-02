@@ -1,23 +1,12 @@
 export default function sitemap() {
+  const baseUrl = "https://muntasiralamresti.vercel.app";
 
   return [
-
     {
-      url:
-        "https://muntasiralamresti.vercel.app",
-
-      lastModified:
-        new Date(),
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1.0,
     },
-
-    {
-      url:
-        "https://muntasiralamresti.vercel.app/projects",
-
-      lastModified:
-        new Date(),
-    },
-
   ];
-
 }

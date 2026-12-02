@@ -20,7 +20,7 @@ import {
   defaultCertificates,
 } from "@/lib/defaults";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 function serialize(docs) {
   return docs.map((doc) => ({
