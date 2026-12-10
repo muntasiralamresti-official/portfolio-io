@@ -2,6 +2,7 @@ import ClientWrapper from "@/components/ClientWrapper";
 import WebThreads from "@/components/WebThreads";
 import Hero from "@/sections/Hero";
 import Currently from "@/sections/Currently";
+import Services from "@/sections/Services";
 import Skills from "@/sections/Skills";
 import Projects from "@/sections/Projects";
 import AgencySpotlight from "@/sections/AgencySpotlight";
@@ -75,6 +76,7 @@ export default async function Home() {
         <WebThreads />
         <Hero />
         <Currently />
+        <Services />
         <Skills skills={skills} />
         <AgencySpotlight projectCount={projects.length} />
         <Projects projects={projects} />

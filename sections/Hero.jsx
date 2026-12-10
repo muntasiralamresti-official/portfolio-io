@@ -1,7 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const NAV_ITEMS = [
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
 
 const MARQUEE_ITEMS = [
   "NEXT.JS",
@@ -29,6 +39,7 @@ const PREVIEW_CARDS = [
 ];
 
 export default function Hero() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const portraitY = useTransform(scrollYProgress, [0, 0.3], [0, -55]);
   const titleY = useTransform(scrollYProgress, [0, 0.3], [0, 30]);
@@ -36,12 +47,52 @@ export default function Hero() {
   return (
     <section id="overview" className="relative bg-[#050507] text-white pt-6 pb-16 overflow-hidden">
       {/* Top Centered Navigation */}
-      <nav className="relative z-30 mx-auto max-w-5xl px-6 flex flex-wrap items-center justify-center gap-6 md:gap-12 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
-        <a href="#about" className="hover:text-white transition-colors">About</a>
-        <a href="#skills" className="hover:text-white transition-colors">Skills</a>
-        <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-        <a href="#experience" className="hover:text-white transition-colors">Experience</a>
-        <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+      <nav className="relative z-30 mx-auto flex max-w-5xl items-center justify-between px-4 sm:justify-center sm:px-6">
+        <a
+          href="#overview"
+          aria-label="Muntasir Alam Resti home"
+          className="mr-auto inline-flex items-baseline text-3xl font-semibold italic leading-none tracking-[-0.08em] text-white sm:hidden"
+        >
+          <span className="font-[cursive]">Muntasir</span>
+          <span className="ml-0.5 text-[#C4B5FD]">.</span>
+        </a>
+
+        <div className="hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400 sm:flex md:gap-12">
+          {NAV_ITEMS.map(({ href, label }) => (
+            <a key={href} href={href} className="transition-colors hover:text-white">
+              {label}
+            </a>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-200 transition-colors hover:border-[#8B5CF6]/60 hover:text-white sm:hidden"
+        >
+          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+
+        {isMenuOpen && (
+          <div
+            id="mobile-navigation"
+            className="absolute right-4 top-full z-50 mt-3 flex w-64 max-w-[calc(100vw-2rem)] flex-col rounded-2xl border border-white/10 bg-[#0B0B10]/95 p-2 text-sm font-semibold uppercase tracking-[0.14em] text-zinc-300 shadow-2xl backdrop-blur-xl sm:hidden"
+          >
+            {NAV_ITEMS.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setIsMenuOpen(false)}
+                className="rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.06] hover:text-white"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
 
       {/* Hero Headline + Overlapping Portrait */}

@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(cuid())
+  username String  @unique
+  password String
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  title     String
+  desc      String
+  image     String?
+  github    String?
+  live      String?
+  tech      String   // Stored as a comma-separated string for simplicity
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Skill {
+  id         String   @id @default(cuid())
+  title      String
+  percentage Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Experience {
+  id        String   @id @default(cuid())
+  title     String
+  org       String
+  date      String
+  desc      String
+  createdAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
