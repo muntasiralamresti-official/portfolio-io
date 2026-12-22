@@ -64,7 +64,7 @@ export default function TextEditReveal({
       : "-bottom-4 -right-2";
 
   return (
-    <motion.div
+    <motion.span
       {...triggerProps}
       onAnimationComplete={() => setDone(true)}
       className={`relative inline-block max-w-full ${className}`}
@@ -110,7 +110,7 @@ export default function TextEditReveal({
       </motion.span>
 
       {/* Text Wipe / Type-Reveal */}
-      <motion.div
+      <motion.span
         variants={{
           hidden: { clipPath: "inset(0 100% 0 0)", opacity: 0.35 },
           visible: {
@@ -123,10 +123,10 @@ export default function TextEditReveal({
             },
           },
         }}
-        className="relative"
+        className="relative block"
       >
         {children}
-      </motion.div>
+      </motion.span>
 
       {/* Sweeping Edit Caret */}
       {showCaret && !done && (
@@ -194,6 +194,6 @@ export default function TextEditReveal({
           </span>
         </motion.span>
       )}
-    </motion.div>
+    </motion.span>
   );
 }

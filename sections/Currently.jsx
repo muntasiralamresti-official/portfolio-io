@@ -57,17 +57,17 @@ export default function Currently() {
           </motion.p>
         </TextEditReveal>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="mt-4 text-sm md:text-base font-bold text-white"
-        >
-          <TextEditReveal label="Status" color="amber" delay={0.2} duration={0.6}>
+        <TextEditReveal label="Status" color="amber" delay={0.2} duration={0.6}>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-4 text-sm md:text-base font-bold text-white"
+          >
             Open to impactful projects &amp; collaborations.
-          </TextEditReveal>
-        </motion.p>
+          </motion.p>
+        </TextEditReveal>
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
