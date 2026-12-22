@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import TextEditReveal from "@/components/TextEditReveal";
 
 const NAV_ITEMS = [
   { href: "#about", label: "About" },
@@ -97,15 +98,17 @@ export default function Hero() {
 
       {/* Hero Headline + Overlapping Portrait */}
       <div className="relative mx-auto max-w-[1380px] px-4 md:px-10 pt-10 md:pt-14">
-        <motion.h1
-          style={{ y: titleY }}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center font-black uppercase leading-[0.88] tracking-[-0.04em] text-[clamp(3.3rem,11.5vw,10.5rem)] text-white select-none"
-        >
-          HI, I&apos;M MUNTASIR
-        </motion.h1>
+        <TextEditReveal label="Muntasir · H1" color="sky" immediate delay={0.1} duration={0.85} className="w-full">
+          <motion.h1
+            style={{ y: titleY }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center font-black uppercase leading-[0.88] tracking-[-0.04em] text-[clamp(3.3rem,11.5vw,10.5rem)] text-white select-none"
+          >
+            HI, I&apos;M MUNTASIR
+          </motion.h1>
+        </TextEditReveal>
 
         {/* Centerpiece Grid overlapping bottom of Headline */}
         <div className="relative -mt-4 md:-mt-14 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
@@ -116,9 +119,11 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.15 }}
             className="md:col-span-4 order-2 md:order-1 text-center md:text-left"
           >
-            <p className="text-xs md:text-sm font-semibold uppercase leading-relaxed tracking-[0.06em] text-zinc-300 max-w-[270px] mx-auto md:mx-0">
-              A Full-Stack &amp; UI Developer passionate about crafting bold &amp; memorable digital experiences.
-            </p>
+            <TextEditReveal label="Bio · Edit" color="amber" immediate delay={0.3} duration={0.7}>
+              <p className="text-xs md:text-sm font-semibold uppercase leading-relaxed tracking-[0.06em] text-zinc-300 max-w-[270px] mx-auto md:mx-0">
+                A Full-Stack &amp; UI Developer passionate about crafting bold &amp; memorable digital experiences.
+              </p>
+            </TextEditReveal>
           </motion.div>
 
           {/* Center Portrait */}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import TextEditReveal from "@/components/TextEditReveal";
 
 const EMAIL = "muntasiralamresti@gmail.com";
 
@@ -41,13 +42,15 @@ export default function Contact() {
             viewport={{ once: true }}
             className="lg:col-span-6"
           >
-            <h2 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(3rem,7.5vw,5.8rem)] text-[#111111]">
-              LET&apos;S
-              <br />
-              GET IN
-              <br />
-              TOUCH
-            </h2>
+            <TextEditReveal label="Contact" color="sky" duration={0.75}>
+              <h2 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(3rem,7.5vw,5.8rem)] text-[#111111]">
+                LET&apos;S
+                <br />
+                GET IN
+                <br />
+                TOUCH
+              </h2>
+            </TextEditReveal>
             <a
               href={`mailto:${EMAIL}`}
               className="mt-6 inline-block text-base md:text-lg font-bold text-[#7C3AED] hover:underline"

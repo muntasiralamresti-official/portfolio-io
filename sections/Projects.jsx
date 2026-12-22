@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import TextEditReveal from "@/components/TextEditReveal";
 
 export default function Projects({ projects = [] }) {
   return (
@@ -10,15 +11,19 @@ export default function Projects({ projects = [] }) {
       className="relative z-20 bg-[#050507] text-white px-4 pt-12 pb-28 md:px-12 md:pt-16"
     >
       <div className="mx-auto max-w-[1320px]">
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center font-black uppercase tracking-[-0.04em] text-[clamp(3.2rem,9vw,7rem)] leading-none mb-16 outline-text"
-        >
-          PROJECTS
-        </motion.h2>
+        <div className="text-center mb-16">
+          <TextEditReveal label="Projects" color="orange" duration={0.7}>
+            <motion.h2
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center font-black uppercase tracking-[-0.04em] text-[clamp(3.2rem,9vw,7rem)] leading-none outline-text"
+            >
+              PROJECTS
+            </motion.h2>
+          </TextEditReveal>
+        </div>
 
         {/* Sticky Stacked Cards */}
         <div className="space-y-12 md:space-y-16">
@@ -41,9 +46,11 @@ export default function Projects({ projects = [] }) {
                       {num}
                     </span>
                     <div>
-                      <h3 className="text-lg md:text-2xl font-extrabold uppercase tracking-tight text-white">
-                        {proj.title}
-                      </h3>
+                      <TextEditReveal label={`0${i + 1} · Edit`} color="sky" duration={0.55}>
+                        <h3 className="text-lg md:text-2xl font-extrabold uppercase tracking-tight text-white">
+                          {proj.title}
+                        </h3>
+                      </TextEditReveal>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {techList.map((t, j) => (
                           <span

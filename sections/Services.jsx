@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
+import TextEditReveal from "@/components/TextEditReveal";
 import {
   Bot,
   Code2,
@@ -128,9 +129,11 @@ export default function Services() {
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-[#A78BFA]">
             How I can help
           </p>
-          <h2 className="font-black uppercase leading-none tracking-[-0.04em] text-[clamp(3.2rem,9vw,7rem)]">
-            SERVICES
-          </h2>
+          <TextEditReveal label="Services" color="violet" duration={0.7}>
+            <h2 className="font-black uppercase leading-none tracking-[-0.04em] text-[clamp(3.2rem,9vw,7rem)]">
+              SERVICES
+            </h2>
+          </TextEditReveal>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-zinc-400 md:text-base">
             From the first idea to a production-ready product, I build digital
             experiences that look great and work beautifully.

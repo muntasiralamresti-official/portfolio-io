@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Award, ExternalLink } from "lucide-react";
+import TextEditReveal from "@/components/TextEditReveal";
 
 export default function Certificates({ certificates = [] }) {
   return (
@@ -12,9 +13,11 @@ export default function Certificates({ certificates = [] }) {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <h2 className="font-black uppercase tracking-[-0.03em] text-[clamp(2.5rem,7vw,5.2rem)] leading-none text-white">
-            CERTIFICATES
-          </h2>
+          <TextEditReveal label="Verified" color="pink" duration={0.7}>
+            <h2 className="font-black uppercase tracking-[-0.03em] text-[clamp(2.5rem,7vw,5.2rem)] leading-none text-white">
+              CERTIFICATES
+            </h2>
+          </TextEditReveal>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

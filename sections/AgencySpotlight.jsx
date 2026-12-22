@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Building2, Rocket, CheckCircle2 } from "lucide-react";
+import TextEditReveal from "@/components/TextEditReveal";
 
 export default function AgencySpotlight({ projectCount = 5 }) {
   const displayCount = Math.max(5, projectCount);
@@ -28,14 +29,18 @@ export default function AgencySpotlight({ projectCount = 5 }) {
                 Currently Working Under
               </div>
 
-              <h2 className="font-black uppercase tracking-[-0.03em] text-[clamp(2.2rem,5.5vw,4.2rem)] leading-[0.95] text-white">
-                CLICK2IT <span className="bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F97316] bg-clip-text text-transparent">BD</span>
-              </h2>
+              <TextEditReveal label="Agency" color="emerald" duration={0.7}>
+                <h2 className="font-black uppercase tracking-[-0.03em] text-[clamp(2.2rem,5.5vw,4.2rem)] leading-[0.95] text-white">
+                  CLICK2IT <span className="bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F97316] bg-clip-text text-transparent">BD</span>
+                </h2>
+              </TextEditReveal>
 
-              <p className="text-sm md:text-base leading-relaxed text-zinc-400 max-w-xl">
-                Developing high-performance web applications, modern client interfaces, and scalable
-                production systems under <span className="text-white font-semibold">CLICK2IT BD</span>.
-              </p>
+              <TextEditReveal label="Role · Edit" color="amber" delay={0.12} duration={0.75}>
+                <p className="text-sm md:text-base leading-relaxed text-zinc-400 max-w-xl">
+                  Developing high-performance web applications, modern client interfaces, and scalable
+                  production systems under <span className="text-white font-semibold">CLICK2IT BD</span>.
+                </p>
+              </TextEditReveal>
 
               <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-300">
                 <span className="inline-flex items-center gap-1.5">

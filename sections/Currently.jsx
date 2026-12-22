@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import TextEditReveal from "@/components/TextEditReveal";
 
 export default function Currently() {
   return (
@@ -28,29 +29,33 @@ export default function Currently() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="font-black uppercase tracking-[-0.03em] text-[clamp(3.2rem,9vw,7rem)] leading-none mb-8"
-        >
-          <span className="outline-text block sm:inline">ABOUT </span>
-          <span className="text-white">ME</span>
-        </motion.h2>
+        <TextEditReveal label="About" color="sky" duration={0.7}>
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="font-black uppercase tracking-[-0.03em] text-[clamp(3.2rem,9vw,7rem)] leading-none mb-8"
+          >
+            <span className="outline-text block sm:inline">ABOUT </span>
+            <span className="text-white">ME</span>
+          </motion.h2>
+        </TextEditReveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mx-auto max-w-2xl text-sm md:text-lg font-semibold leading-relaxed text-zinc-300"
-        >
-          I&apos;m Muntasir Alam Resti — a Frontend &amp; Full-Stack Developer and UI/UX Designer
-          from Dhaka, currently building web applications under CLICK2IT BD. I focus on clean
-          code, fast interfaces, and user-first design across React, Next.js, and modern backend
-          stacks.
-        </motion.p>
+        <TextEditReveal label="Copy · Edit" color="emerald" delay={0.12} duration={0.85} className="block mx-auto">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mx-auto max-w-2xl text-sm md:text-lg font-semibold leading-relaxed text-zinc-300"
+          >
+            I&apos;m Muntasir Alam Resti — a Frontend &amp; Full-Stack Developer and UI/UX Designer
+            from Dhaka, currently building web applications under CLICK2IT BD. I focus on clean
+            code, fast interfaces, and user-first design across React, Next.js, and modern backend
+            stacks.
+          </motion.p>
+        </TextEditReveal>
 
         <motion.p
           initial={{ opacity: 0 }}
@@ -59,7 +64,9 @@ export default function Currently() {
           transition={{ delay: 0.2 }}
           className="mt-4 text-sm md:text-base font-bold text-white"
         >
-          Open to impactful projects &amp; collaborations.
+          <TextEditReveal label="Status" color="amber" delay={0.2} duration={0.6}>
+            Open to impactful projects &amp; collaborations.
+          </TextEditReveal>
         </motion.p>
 
         <motion.div
