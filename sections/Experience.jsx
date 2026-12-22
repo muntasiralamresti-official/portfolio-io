@@ -43,9 +43,11 @@ export default function Experience({ experiences = [] }) {
                   )}
                 </div>
 
-                <h3 className="text-xl font-extrabold uppercase tracking-tight text-white mb-1">
-                  {exp.title}
-                </h3>
+                <TextEditReveal label={`Role 0${i + 1}`} color="amber" delay={i * 0.06} duration={0.75}>
+                  <h3 className="text-xl font-extrabold uppercase tracking-tight text-white mb-1">
+                    {exp.title}
+                  </h3>
+                </TextEditReveal>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400 mb-4">
                   {exp.org}
                   {exp.location ? ` · ${exp.location}` : ""}

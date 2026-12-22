@@ -45,6 +45,12 @@ export default function Hero() {
   const portraitY = useTransform(scrollYProgress, [0, 0.3], [0, -55]);
   const titleY = useTransform(scrollYProgress, [0, 0.3], [0, 30]);
 
+  const triggerSectionReplay = () => {
+    setTimeout(() => {
+      window.dispatchEvent(new Event("portfolio:replay"));
+    }, 350);
+  };
+
   return (
     <section id="overview" className="relative bg-[#050507] text-white pt-6 pb-16 overflow-hidden">
       {/* Top Centered Navigation */}
@@ -60,7 +66,12 @@ export default function Hero() {
 
         <div className="hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400 sm:flex md:gap-12">
           {NAV_ITEMS.map(({ href, label }) => (
-            <a key={href} href={href} className="transition-colors hover:text-white">
+            <a
+              key={href}
+              href={href}
+              onClick={triggerSectionReplay}
+              className="transition-colors hover:text-white"
+            >
               {label}
             </a>
           ))}
@@ -86,7 +97,10 @@ export default function Hero() {
               <a
                 key={href}
                 href={href}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  triggerSectionReplay();
+                }}
                 className="rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.06] hover:text-white"
               >
                 {label}
@@ -98,7 +112,7 @@ export default function Hero() {
 
       {/* Hero Headline + Overlapping Portrait */}
       <div className="relative mx-auto max-w-[1380px] px-4 md:px-10 pt-10 md:pt-14">
-        <TextEditReveal label="Muntasir · H1" color="sky" immediate delay={0.1} duration={0.85} className="w-full">
+        <TextEditReveal label="Muntasir · H1" color="sky" immediate delay={0.35} duration={1.3} className="w-full">
           <motion.h1
             style={{ y: titleY }}
             initial={{ opacity: 0, y: 24 }}
@@ -119,7 +133,7 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.15 }}
             className="md:col-span-4 order-2 md:order-1 text-center md:text-left"
           >
-            <TextEditReveal label="Bio · Edit" color="amber" immediate delay={0.3} duration={0.7}>
+            <TextEditReveal label="Bio · Edit" color="amber" immediate delay={0.6} duration={1.15}>
               <p className="text-xs md:text-sm font-semibold uppercase leading-relaxed tracking-[0.06em] text-zinc-300 max-w-[270px] mx-auto md:mx-0">
                 A Full-Stack &amp; UI Developer passionate about crafting bold &amp; memorable digital experiences.
               </p>
@@ -135,16 +149,18 @@ export default function Hero() {
             className="md:col-span-4 order-1 md:order-2 flex justify-center relative"
           >
             <div className="pointer-events-none absolute inset-0 m-auto h-64 w-64 rounded-full bg-[#8B5CF6]/25 blur-[90px]" />
-            <div className="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-[36px] overflow-hidden border border-white/15 bg-[#0D0D12] shadow-[0_30px_90px_rgba(139,92,246,0.22)]">
-              <img
-                src="/muntasir.png"
-                alt="Muntasir Alam Resti"
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/70 via-transparent to-transparent" />
-            </div>
+            <TextEditReveal label="Portrait · 4:5" color="pink" mode="frame" immediate delay={0.45} duration={0.85} cursorPosition="top-left">
+              <div className="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-[36px] overflow-hidden border border-white/15 bg-[#0D0D12] shadow-[0_30px_90px_rgba(139,92,246,0.22)]">
+                <img
+                  src="/muntasir.png"
+                  alt="Muntasir Alam Resti"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/70 via-transparent to-transparent" />
+              </div>
+            </TextEditReveal>
           </motion.div>
 
           {/* Right Gradient CTA Pill */}
@@ -154,13 +170,16 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.2 }}
             className="md:col-span-4 order-3 flex justify-center md:justify-end"
           >
-            <a
-              href="#contact"
-              className="group relative inline-flex items-center gap-2.5 rounded-full pill-gradient px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_35px_rgba(236,72,153,0.45)] hover:scale-105 transition-transform"
-            >
-              Contact Me
-              <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
+            <TextEditReveal label="CTA · Action" color="emerald" mode="frame" immediate delay={0.75} duration={0.7}>
+              <a
+                href="#contact"
+                onClick={triggerSectionReplay}
+                className="group relative inline-flex items-center gap-2.5 rounded-full pill-gradient px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_35px_rgba(236,72,153,0.45)] hover:scale-105 transition-transform"
+              >
+                Contact Me
+                <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </TextEditReveal>
           </motion.div>
         </div>
       </div>

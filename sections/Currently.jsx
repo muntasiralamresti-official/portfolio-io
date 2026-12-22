@@ -72,16 +72,18 @@ export default function Currently() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.25 }}
           transition={{ delay: 0.25 }}
           className="mt-8"
         >
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-full pill-gradient px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:scale-105 transition-transform"
-          >
-            Contact Me
-          </a>
+          <TextEditReveal label="Connect · CTA" color="pink" mode="frame" delay={0.3} duration={0.7}>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-full pill-gradient px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:scale-105 transition-transform"
+            >
+              Contact Me
+            </a>
+          </TextEditReveal>
         </motion.div>
       </div>
     </section>

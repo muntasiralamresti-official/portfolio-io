@@ -172,7 +172,9 @@ export default function Services() {
                 />
               </div>
               <h3 className="mb-3 min-h-[2.75rem] text-lg font-extrabold uppercase leading-tight tracking-tight text-white">
-                {title}
+                <TextEditReveal label={`Service ${number}`} color="sky" delay={index * 0.04} duration={0.65}>
+                  {title}
+                </TextEditReveal>
               </h3>
               <p className="mt-auto text-sm leading-relaxed text-zinc-400">
                 {description}

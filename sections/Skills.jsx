@@ -40,9 +40,11 @@ export default function Skills({ skills = [] }) {
                 </div>
 
                 <div className="md:col-span-5">
-                  <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight text-[#111111]">
-                    {skill.title}
-                  </h3>
+                  <TextEditReveal label={`Skill ${num}`} color="orange" delay={i * 0.06} duration={0.7}>
+                    <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight text-[#111111]">
+                      {skill.title}
+                    </h3>
+                  </TextEditReveal>
                 </div>
 
                 <div className="md:col-span-5 flex items-center gap-4">

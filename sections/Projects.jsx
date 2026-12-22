@@ -76,14 +76,16 @@ export default function Projects({ projects = [] }) {
                       </a>
                     )}
                     {proj.live && (
-                      <a
-                        href={proj.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#8B5CF6] hover:border-[#8B5CF6] transition-colors"
-                      >
-                        Live Project <ArrowUpRight size={13} />
-                      </a>
+                      <TextEditReveal label="Live · Link" color="emerald" mode="frame" delay={0.15} duration={0.65}>
+                        <a
+                          href={proj.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#8B5CF6] hover:border-[#8B5CF6] transition-colors"
+                        >
+                          Live Project <ArrowUpRight size={13} />
+                        </a>
+                      </TextEditReveal>
                     )}
                   </div>
                 </div>

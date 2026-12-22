@@ -96,12 +96,14 @@ export default function Contact() {
               className="w-full rounded-3xl border border-black/15 bg-white px-5 py-4 text-sm text-[#111111] placeholder:text-zinc-400 focus:border-[#7C3AED] outline-none resize-none"
             />
 
-            <button
-              type="submit"
-              className="w-full rounded-full border border-black/20 bg-white hover:bg-[#111111] hover:text-white py-3.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111] transition-colors cursor-pointer"
-            >
-              Send
-            </button>
+            <TextEditReveal label="Submit" color="pink" mode="frame" delay={0.15} duration={0.7} className="w-full">
+              <button
+                type="submit"
+                className="w-full rounded-full border border-black/20 bg-white hover:bg-[#111111] hover:text-white py-3.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#111111] transition-colors cursor-pointer"
+              >
+                Send
+              </button>
+            </TextEditReveal>
           </motion.form>
         </div>
       </section>
@@ -151,13 +153,15 @@ export default function Contact() {
 
           {/* Giant Multi-Color Playful Wordmark */}
           <div className="pt-8 overflow-hidden select-none text-center">
-            <div className="font-black uppercase leading-[0.85] tracking-[-0.04em] text-[clamp(3.2rem,14vw,12rem)] flex justify-center">
-              {"MUNTASIR".split("").map((char, idx) => (
-                <span key={idx} className={WORDMARK_COLORS[idx % WORDMARK_COLORS.length]}>
-                  {char}
-                </span>
-              ))}
-            </div>
+            <TextEditReveal label="Brand · Wordmark" color="violet" mode="frame" duration={0.9}>
+              <div className="font-black uppercase leading-[0.85] tracking-[-0.04em] text-[clamp(3.2rem,14vw,12rem)] flex justify-center">
+                {"MUNTASIR".split("").map((char, idx) => (
+                  <span key={idx} className={WORDMARK_COLORS[idx % WORDMARK_COLORS.length]}>
+                    {char}
+                  </span>
+                ))}
+              </div>
+            </TextEditReveal>
           </div>
         </div>
       </footer>

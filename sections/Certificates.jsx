@@ -51,9 +51,11 @@ export default function Certificates({ certificates = [] }) {
                   <span className="text-xs font-bold text-zinc-400">{cert.year}</span>
                 </div>
 
-                <h3 className="text-xl font-extrabold uppercase tracking-tight text-white mb-2">
-                  {cert.title}
-                </h3>
+                <TextEditReveal label={`Cert 0${i + 1}`} color="emerald" delay={i * 0.08} duration={0.75}>
+                  <h3 className="text-xl font-extrabold uppercase tracking-tight text-white mb-2">
+                    {cert.title}
+                  </h3>
+                </TextEditReveal>
 
                 {cert.desc && (
                   <p className="text-sm leading-relaxed text-zinc-400 mb-5">{cert.desc}</p>

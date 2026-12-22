@@ -56,23 +56,27 @@ export default function AgencySpotlight({ projectCount = 5 }) {
 
             {/* Right Stats */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-                <div className="font-black text-4xl md:text-5xl bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
-                  {displayCount}+
+              <TextEditReveal label="Live Stat" color="pink" mode="frame" delay={0.18} duration={0.7} className="w-full">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
+                  <div className="font-black text-4xl md:text-5xl bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
+                    {displayCount}+
+                  </div>
+                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
+                    Projects Done
+                  </p>
                 </div>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
-                  Projects Done
-                </p>
-              </div>
+              </TextEditReveal>
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-                <div className="flex items-center justify-center gap-2 font-black text-4xl md:text-5xl text-white">
-                  <Rocket size={32} className="text-[#F97316]" />
+              <TextEditReveal label="Status" color="emerald" mode="frame" delay={0.28} duration={0.7} className="w-full">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
+                  <div className="flex items-center justify-center gap-2 font-black text-4xl md:text-5xl text-white">
+                    <Rocket size={32} className="text-[#F97316]" />
+                  </div>
+                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
+                    Active &amp; Running
+                  </p>
                 </div>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
-                  Active &amp; Running
-                </p>
-              </div>
+              </TextEditReveal>
             </div>
           </div>
         </motion.div>
