@@ -29,35 +29,22 @@ export default function TextEditReveal({
   immediate = false,
   mode = "text",
   className = "",
-  as = "span",
   showCaret = true,
   cursorPosition = "bottom-right",
 }) {
   const [hovered, setHovered] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener("change", onChange);
-
     const onReplay = () => setReplayKey((k) => k + 1);
     window.addEventListener("portfolio:replay", onReplay);
 
     return () => {
-      mq.removeEventListener("change", onChange);
       window.removeEventListener("portfolio:replay", onReplay);
     };
   }, []);
 
   const palette = CURSOR_PALETTE[color] || CURSOR_PALETTE.sky;
-
-  if (reducedMotion) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   const triggerProps = immediate
     ? { initial: "hidden", animate: "visible" }
